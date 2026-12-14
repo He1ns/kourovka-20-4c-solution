@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kourovka 20.4(c) — Computer-Free Counterexample and Formal Verification</title>
+  <meta name="description" content="A computer-free negative solution to Kourovka Notebook Problem 20.4(c) for p=5 and p=7, with GAP, Python, and Lean 4 verification.">
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --card: #ffffff;
+      --ink: #18212f;
+      --muted: #5d6b7e;
+      --line: #e2e8f0;
+      --accent: #214e8a;
+      --accent-soft: #eaf1fb;
+      --green: #166534;
+      --green-soft: #dcfce7;
+      --amber: #92400e;
+      --amber-soft: #fef3c7;
+      --shadow: 0 10px 30px rgba(24, 33, 47, 0.07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header.hero {
+      background: linear-gradient(135deg, #0f2a4d 0%, #1d477b 55%, #2f6ca8 100%);
+      color: #fff;
+      padding: 64px 0 54px;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      font-weight: 700;
+      color: #b9d4f2;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .subtitle {
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: #d7e7fb;
+      max-width: 840px;
+      margin: 0 0 24px;
+    }
+    .author { color: #eaf3ff; font-size: 15px; }
+    .author strong { color: #fff; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      border: 1px solid rgba(255,255,255,0.30);
+      background: rgba(255,255,255,0.10);
+      color: #fff;
+    }
+    .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #7ee787; }
+    .badge.leaf { border-color: rgba(126,231,135,0.55); }
+    main { padding: 38px 0 64px; }
+    .grid { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 22px; align-items: start; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 26px 28px;
+    }
+    .card + .card { margin-top: 22px; }
+    h2 {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 16px;
+      letter-spacing: 0.01em;
+      color: #21324a;
+    }
+    p { margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+    .lead { font-size: 17px; }
+    .theorem {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 16px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+    }
+    .theorem strong { color: #153a66; }
+    .math {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.06em;
+      font-style: italic;
+    }
+    .kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .mini {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: #fbfcfe;
+    }
+    .mini .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 800; }
+    .mini .value { font-size: 20px; font-weight: 800; margin-top: 2px; color: #173050; }
+    .mini .note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: #f8fafc; }
+    tr:last-child td { border-bottom: 0; }
+    .status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 12.5px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 10px 0 4px;
+    }
+    .links { display: grid; gap: 10px; margin-top: 14px; }
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfcfe;
+    }
+    .link-row:hover { border-color: #bfd3ee; background: #f5f9ff; }
+    .link-row .title { font-weight: 700; }
+    .link-row .meta { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .link-row .arrow { color: var(--accent); font-weight: 800; }
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      padding: 26px 0 40px;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      header.hero { padding: 46px 0 40px; }
+      .card { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Kourovka Notebook · Problem 20.4(c)</div>
+      <h1>A Unified Computer-Free Counterexample<br>for Both <span class="math">p = 5</span> and <span class="math">p = 7</span></h1>
+      <p class="subtitle">Explicit solvable cut groups with <span class="math">exp O<sub>p</sub>(G<sub>p</sub>) = p<sup>2</sup></span>, together with full minimality and Borel-group obstructions — verified in GAP, Python, and Lean 4.</p>
+      <div class="author"><strong>Gaoli Liu</strong> · heins001@qq.com · December 2026</div>
+      <div class="badges">
+        <span class="badge"><span class="dot"></span>Paper: 8 pages · computer-free</span>
+        <span class="badge"><span class="dot"></span>GAP 4.16.1 · 67 PASS</span>
+        <span class="badge"><span class="dot"></span>Python · all assertions pass</span>
+        <span class="badge"><span class="dot"></span>Lean 4 · 7 theorems · 0 sorry</span>
+        <span class="badge leaf"><span class="dot"></span>MIT License</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <section>
+        <div class="card">
+          <div class="kicker">Abstract</div>
+          <h2>A negative answer for both exceptional primes</h2>
+          <p class="lead">Let <span class="math">G<sub>p</sub> = (C<sub>p</sub> ≀ C<sub>p</sub>) ⋊ (C<sub>p−1</sub> × C<sub>p−1</sub>)</span> be the affine wreath product of order <span class="math">p<sup>p+1</sup>(p−1)<sup>2</sup></span>. We prove elementarily that <span class="math">G<sub>p</sub></span> is a finite solvable cut group exactly when <span class="math">p ∈ {2, 3, 5, 7}</span>, and rational exactly when <span class="math">p ∈ {2, 3}</span>; its largest normal <span class="math">p</span>-subgroup <span class="math">O<sub>p</sub>(G<sub>p</sub>) ≅ C<sub>p</sub> ≀ C<sub>p</sub></span> has exponent <span class="math">p<sup>2</sup></span>. Thus <span class="math">G<sub>5</sub></span> and <span class="math">G<sub>7</sub></span> answer Problem 20.4(c) negatively for <span class="math">p = 5</span> and <span class="math">p = 7</span>, respectively.</p>
+          <p class="muted">The paper also proves minimality of the complement <span class="math">C<sub>p−1</sub> × C<sub>p−1</sub></span> and shows that the full upper triangular Borel group <span class="math">B<sub>n</sub>(𝔽<sub>p</sub>)</span> is never cut for <span class="math">p ≥ 5</span>, <span class="math">n ≥ 7</span>.</p>
+        </div>
+
+        <div class="card">
+          <div class="kicker">Main theorem</div>
+          <h2>Cut and rational equivalences</h2>
+          <div class="theorem">
+            <strong>Theorem 1.</strong> For every prime <span class="math">p</span>,
+            <span class="math">G<sub>p</sub></span> is a cut group iff <span class="math">p ∈ {2, 3, 5, 7}</span>; and
+            <span class="math">G<sub>p</sub></span> is rational iff <span class="math">p ∈ {2, 3}</span>.
+          </div>
+          <p><strong>Counterexamples.</strong> <span class="math">|G<sub>5</sub>| = 250,000</span> with <span class="math">exp O<sub>5</sub>(G<sub>5</sub>) = 25 ∤ 5</span>; <span class="math">|G<sub>7</sub>| = 207,532,836</span> with <span class="math">exp O<sub>7</sub>(G<sub>7</sub>) = 49 ∤ 7</span>.</p>
+          <p><strong>Proposition 3.</strong> For <span class="math">p ∈ {5, 7}</span>, no proper subgroup <span class="math">K &lt; C<sub>p−1</sub> × C<sub>p−1</sub></span> makes <span class="math">(C<sub>p</sub> ≀ C<sub>p</sub>) ⋊ K</span> cut.</p>
+          <p><strong>Proposition 4.</strong> For every prime <span class="math">p ≥ 5</span> and integer <span class="math">n ≥ 7</span>, <span class="math">B<sub>n</sub>(𝔽<sub>p</sub>)</span> is not cut.</p>
+        </div>
+
+        <div class="card">
+          <div class="kicker">Verification matrix</div>
+          <h2>Four independent layers</h2>
+          <table>
+            <thead>
+              <tr><th>Layer</th><th>What was checked</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Paper</td>
+                <td>Elementary proof of Theorem 1, Corollary 2, Propositions 3 and 4.</td>
+                <td><span class="status">Complete</span></td>
+              </tr>
+              <tr>
+                <td>GAP 4.16.1</td>
+                <td>All 115 classes and character table of <span class="math">G<sub>5</sub></span>; all 3,689 classes of <span class="math">G<sub>7</sub></span>; <span class="math">3 + 7</span> minimality witnesses; <span class="math">A<sub>7</sub></span> obstruction over <span class="math">𝔽<sub>5</sub>, 𝔽<sub>7</sub>, 𝔽<sub>11</sub></span>.</td>
+                <td><span class="status">67 PASS</span></td>
+              </tr>
+              <tr>
+                <td>Python</td>
+                <td>Independent conjugacy-class, order-distribution, and cut-failure audit; report SHA-256 locked.</td>
+                <td><span class="status">All pass</span></td>
+              </tr>
+              <tr>
+                <td>Lean 4</td>
+                <td>7 top-level theorems, including both full <code>iff</code> statements, explicit counterexamples, and both Borel obstruction theorems.</td>
+                <td><span class="status">0 sorry · standard axioms</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="two-col">
+            <div class="mini">
+              <div class="label">Python report SHA-256</div>
+              <div class="value" style="font-size:11px; overflow-wrap:anywhere; font-family:ui-monospace,monospace;">6521fddabe57beec0fcea89927e5dd220f84c05167a3828182f4529f5c270283</div>
+            </div>
+            <div class="mini">
+              <div class="label">Lean 4 top-level theorems</div>
+              <div class="value">7</div>
+              <div class="note">Only <span class="math">propext</span>, <span class="math">Classical.choice</span>, <span class="math">Quot.sound</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <div class="kicker">Project files</div>
+          <h2>Paper, code, and formalization</h2>
+          <div class="links">
+            <a class="link-row" href="https://github.com/He1ns/kourovka-20-4c-solution/blob/main/paper/kourovka_20_4c_solution.pdf">
+              <span><span class="title">Paper (PDF)</span><br><span class="meta">8 pages · final version</span></span>
+              <span class="arrow">↗</span>
+            </a>
+            <a class="link-row" href="https://github.com/He1ns/kourovka-20-4c-solution/blob/main/paper/kourovka_20_4c_solution.tex">
+              <span><span class="title">LaTeX source</span><br><span class="meta">compile-ready</span></span>
+              <span class="arrow">↗</span>
+            </a>
+            <a class="link-row" href="https://github.com/He1ns/kourovka-20-4c-solution/blob/main/verification/verify_kourovka_20_4c.g">
+              <span><span class="title">GAP verification</span><br><span class="meta">67 assertions</span></span>
+              <span class="arrow">↗</span>
+            </a>
+            <a class="link-row" href="https://github.com/He1ns/kourovka-20-4c-solution/blob/main/verification/verify_kourovka_20_4c.py">
+              <span><span class="title">Python audit</span><br><span class="meta">standard library only</span></span>
+              <span class="arrow">↗</span>
+            </a>
+            <a class="link-row" href="https://github.com/He1ns/kourovka-20-4c-solution/tree/main/lean">
+              <span><span class="title">Lean 4 formalization</span><br><span class="meta">Mathlib v4.37.0-rc2 · 0 sorry</span></span>
+              <span class="arrow">↗</span>
+            </a>
+            <a class="link-row" href="https://github.com/He1ns/kourovka-20-4c-solution">
+              <span><span class="title">Full repository</span><br><span class="meta">README · MIT license · releases</span></span>
+              <span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kicker">Reproduce</div>
+          <h2>Commands</h2>
+          <div class="code">cd verification
+gap -q verify_kourovka_20_4c.g
+
+python3 verify_kourovka_20_4c.py</div>
+          <div class="code">cd lean
+lake update
+lake exe cache get
+lake build Kourovka204c</div>
+          <p class="muted" style="font-size:12.5px; margin-top:12px;">The Lean project requires <span class="math">leanprover/lean4:v4.37.0-rc2</span> and Mathlib <span class="math">v4.37.0-rc2</span>. The published <code>lakefile.lean</code> points to upstream Mathlib.</p>
+        </div>
+
+        <div class="card">
+          <div class="kicker">Citation</div>
+          <h2>Reference</h2>
+          <div class="code">@misc{Liu2026Kourovka204c,
+  author       = {Gaoli Liu},
+  title        = {A Unified Computer-Free Counterexample
+                  to Kourovka Notebook Problem 20.4(c)
+                  for Both p=5 and p=7},
+  year         = {2026},
+  howpublished = {Preprint and software release},
+  url          = {https://github.com/He1ns/kourovka-20-4c-solution}
+}</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div>© 2026 Gaoli Liu · Released under the MIT License.</div>
+      <div><a href="https://github.com/He1ns/kourovka-20-4c-solution">github.com/He1ns/kourovka-20-4c-solution</a></div>
+    </div>
+  </footer>
+</body>
+</html>

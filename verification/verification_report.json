@@ -1,0 +1,50 @@
+{
+  "problem": "Kourovka Notebook 21st Edition (Dec 2026), Problem 20.4(c)",
+  "conclusion": "NEGATIVE for both p = 5 and p = 7",
+  "results": {
+    "G_5": {
+      "prime": 5,
+      "primitive_root": 2,
+      "group_order": 250000,
+      "O_p_order": 15625,
+      "O_p_exponent": 25,
+      "total_conjugacy_classes": 115,
+      "rational_classes": 83,
+      "strictly_inverse_semi_rational_classes": 32,
+      "cut_failures": 0,
+      "element_order_distribution": {
+        "1": 1,
+        "2": 3875,
+        "4": 57500,
+        "5": 5624,
+        "10": 43000,
+        "20": 130000,
+        "25": 10000
+      },
+      "elapsed_seconds": 0.021
+    },
+    "G_7": {
+      "prime": 7,
+      "primitive_root": 3,
+      "group_order": 207532836,
+      "O_p_order": 5764801,
+      "O_p_exponent": 49,
+      "total_conjugacy_classes": 3689,
+      "rational_classes": 3541,
+      "strictly_inverse_semi_rational_classes": 148,
+      "cut_failures": 0,
+      "element_order_distribution": {
+        "1": 1,
+        "2": 842751,
+        "3": 2151296,
+        "6": 67765824,
+        "7": 1529436,
+        "14": 16451652,
+        "21": 43967112,
+        "42": 70589400,
+        "49": 4235364
+      },
+      "elapsed_seconds": 0.353
+    }
+  }
+}

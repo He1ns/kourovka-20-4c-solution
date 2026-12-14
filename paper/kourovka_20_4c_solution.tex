@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[linespread=1.0,scheme=plain]{ctex}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\expgrp}{\operatorname{exp}}
+
+\title[A Counterexample to Kourovka Notebook Problem 20.4(c)]{A Unified Computer-Free Counterexample to Kourovka Notebook Problem 20.4(c) for Both $p=5$ and $p=7$}
+\author{Gaoli Liu}
+\email{heins001@qq.com}
+\date{December 2026}
+
+\subjclass[2020]{Primary 20D10, 20C15; Secondary 16U60, 20E22}
+\keywords{Cut group, inverse semi-rational group, solvable group, wreath product, Kourovka Notebook}
+
+\begin{document}
+
+\begin{abstract}
+We answer Problem~20.4(c) of the \emph{Kourovka Notebook} (posed by A.~B\"achle) in the negative for both $p=5$ and $p=7$. Specifically, for every prime $p$, let $G_p = (C_p \wr C_p) \rtimes (C_{p-1} \times C_{p-1})$ be the affine wreath product of order $p^{p+1}(p-1)^2$. We give an elementary, completely computer-free proof that $G_p$ is a finite solvable cut (inverse semi-rational) group if and only if $p \in \{2,3,5,7\}$, while its largest normal $p$-subgroup $O_p(G_p) \cong C_p \wr C_p$ has exponent $p^2$. In particular, $G_5$ (of order $250{,}000$) and $G_7$ (of order $207{,}532{,}836$) refute Problem~20.4(c) for $p=5$ and $p=7$, respectively. We further show that the complement $C_{p-1} \times C_{p-1}$ is minimal for the cut property, and that the full upper triangular Borel group $B_n(\F_p)$ fails to be cut for all $p \ge 5$ and $n \ge 7$, explaining why full Borel groups cannot yield a counterexample for $p=7$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A finite group $G$ is called \emph{cut} (for \emph{central units trivial}, a term introduced by Bakshi, Maheshwary, and Passi \cite{BMP17}) if all central units of the integral group ring $\Z G$ are trivial, i.e., $Z(U(\Z G)) = \pm Z(G)$. Equivalently, $G$ is \emph{inverse semi-rational} in the sense of Chillag and Dolfi \cite{CD10}: for all $x,y \in G$, if $\langle x \rangle = \langle y \rangle$, then $x$ is conjugate in $G$ to $y$ or $y^{-1}$. In character-theoretic terms, $G$ is cut if and only if the field of values $\Q(\chi)$ of every complex irreducible character $\chi \in \operatorname{Irr}(G)$ is either $\Q$ or an imaginary quadratic extension of $\Q$ (see \cite{Bachle2018,Bachle2019}).
+
+For finite solvable \emph{rational} groups, Gow \cite{Gow1976} showed that $\pi(G) \subseteq \{2,3,5\}$, and Heged\H{u}s \cite{Heg05} proved the remarkable structural result that every Sylow $5$-subgroup of a solvable rational group is normal and elementary abelian. Extending Gow's theorem to solvable cut groups, B\"achle \cite{Bachle2018} established that $\pi(G) \subseteq \{2,3,5,7\}$. Although iterated wreath products show that Sylow $5$- and $7$-subgroups of solvable cut groups need not be normal or have bounded exponent, every known special class---including all Frobenius cut groups \cite{Bachle2018} and all odd-order cut groups \cite{CD10,Bachle2018,Gri20}---satisfies $\expgrp O_p(G) \mid p$ for $p \in \{5,7\}$. Motivated by this evidence, B\"achle \cite{Bachle2019} posed Problem~20.4(c) of the \emph{Kourovka Notebook} \cite{Kourovka}:
+
+\begin{quote}
+\emph{Let $O_p(G)$ denote the largest normal $p$-subgroup of $G$. Let $G$ be a solvable cut group. Is it true that for $p \in \{5, 7\}$ the exponent of $O_p(G)$ divides $p$?}
+\end{quote}
+
+In this paper, we answer Problem~20.4(c) in the negative for both $p=5$ and $p=7$ by constructing a uniform family of affine wreath products $G_p = (C_p \wr C_p) \rtimes (C_{p-1} \times C_{p-1})$ (Theorem~\ref{thm:main}). The proof is completely elementary and requires no computer assistance. In Section~\ref{sec:minimality}, we prove that no proper subgroup $K < C_{p-1} \times C_{p-1}$ yields a cut group $(C_p \wr C_p) \rtimes K$ for $p \in \{5,7\}$ (Proposition~\ref{prop:minimal}), which in particular illuminates why any counterexample for $p=7$ must have even order. Finally, in Section~\ref{sec:borel}, we observe that $G_p$ embeds into the upper triangular Borel group $B_{p+1}(\F_p)$, and prove via a sparse $7 \times 7$ obstruction matrix that $B_n(\F_p)$ is never a cut group for $p \ge 5$ and $n \ge 7$ (Proposition~\ref{prop:borel}). Although every proof in this paper is completely elementary and computer-free, we have independently corroborated all results via two computational engines (GAP and standalone Python, checking all $115$ conjugacy classes and the full character table of $G_5$, all $3{,}689$ conjugacy classes of $G_7$, all $3 + 7$ maximal-subgroup minimality witnesses, and the $A_7$ obstruction over $\F_5, \F_7, \F_{11}$) and formalized Theorem~\ref{thm:main} (both the cut and rational equivalences together with the explicit counterexamples $G_5$ and $G_7$) as well as Proposition~\ref{prop:borel} in Lean~4 against Mathlib with zero \texttt{sorry}s and using only the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). All verification scripts and Lean~4 files are publicly available at \url{https://github.com/He1ns/kourovka-20-4c-solution}.
+
+\section{Construction and Main Theorem}\label{sec:main}
+
+Let $p$ be a prime and choose a primitive root $r \in \F_p^\times$ modulo $p$ (so $r$ has multiplicative order $p-1$; for $p = 2,3,5,7$ one may take $r = 1,2,2,3$, respectively). Let $V = \F_p^p$ be the $p$-dimensional vector space over $\F_p$ with standard basis $\{e_i : i \in \F_p\}$ indexed by $\F_p = \Z/p\Z$. Define three linear operators $s, t_1, t_2 \in \GL(V)$ by
+\[
+s(e_i) := e_{i+1}, \qquad t_1(e_i) := e_{ri}, \qquad t_2(e_i) := r e_i \qquad (i \in \F_p).
+\]
+Let $H := \langle s, t_1, t_2 \rangle \le \GL(V)$, and define the semidirect product
+\[
+G_p := V \rtimes H \le \mathrm{AGL}(V),
+\]
+with multiplication $(v,h)(v',h') = (v + h(v'), hh')$ and inverse $(v,h)^{-1} = (-h^{-1}(v), h^{-1})$.
+
+\begin{theorem}\label{thm:main}
+For every prime $p$, the group $G_p$ is a finite solvable group of order $p^{p+1}(p-1)^2$ whose largest normal $p$-subgroup is $O_p(G_p) = V \rtimes \langle s \rangle \cong C_p \wr C_p$, of exponent $p^2$. Furthermore:
+\begin{enumerate}
+\item $G_p$ is a cut group if and only if $p \in \{2,3,5,7\}$;
+\item $G_p$ is a rational group if and only if $p \in \{2,3\}$.
+\end{enumerate}
+In particular, $G_5$ (of order $250{,}000$, with $\expgrp O_5(G_5) = 25$) and $G_7$ (of order $207{,}532{,}836$, with $\expgrp O_7(G_7) = 49$) provide negative answers to Kourovka Notebook Problem~20.4(c) for both $p=5$ and $p=7$.
+\end{theorem}
+
+\begin{proof}
+We divide the proof into three steps.
+
+\medskip
+\noindent\textbf{Step 1: Structure, solvability, $O_p(G_p)$, and exponent.}
+For every $i \in \F_p$, we have
+\[
+(t_1 s t_1^{-1})(e_i) = t_1 s(e_{r^{-1}i}) = t_1(e_{r^{-1}i+1}) = e_{i+r} = s^r(e_i),
+\]
+so $t_1 s t_1^{-1} = s^r$. Moreover, $t_2 = r I_V$ is a scalar operator and hence central in $H$. If $s^a t_1^b t_2^c = I_V$, then $r^c e_{r^b i + a} = e_i$ for all $i \in \F_p$. Comparing basis indices at $i = 0$ gives $a \equiv 0 \pmod p$; at $i = 1$ gives $r^b \equiv 1 \pmod p$, hence $b \equiv 0 \pmod{p-1}$; and comparing coefficients gives $r^c = 1$, hence $c \equiv 0 \pmod{p-1}$. Therefore
+\[
+H = (\langle s \rangle \rtimes \langle t_1 \rangle) \times \langle t_2 \rangle \cong (C_p \rtimes C_{p-1}) \times C_{p-1}, \qquad |H| = p(p-1)^2,
+\]
+and consequently $|G_p| = |V||H| = p^{p+1}(p-1)^2$.
+
+Set $T := \langle t_1, t_2 \rangle \cong C_{p-1} \times C_{p-1}$ and $P := V \rtimes \langle s \rangle \cong C_p \wr C_p$. Since $V \trianglelefteq G_p$ and $\langle s \rangle \trianglelefteq H$, we have $P \trianglelefteq G_p$ with $G_p/P \cong T$. Because $|P| = p^{p+1}$ and $\gcd(p, |T|) = \gcd(p, (p-1)^2) = 1$, the subgroup $P$ is a normal Sylow $p$-subgroup of $G_p$, and hence $O_p(G_p) = P$. The normal series $1 \trianglelefteq V \trianglelefteq P \trianglelefteq G_p$ has abelian factors $\F_p^p$, $C_p$, and $C_{p-1} \times C_{p-1}$, so $G_p$ is solvable. For $p \ge 3$, since $r \not\equiv 1 \pmod p$, the commutators $[t_1, s] = s^{r-1}$ and $[t_2, (v,1)] = ((r-1)v,1)$ yield $G_p' = P$ and $G_p'' = [V, s] \neq 1$, so $G_p$ has derived length $3$ (while $G_2 \cong D_8$ has derived length $2$).
+
+Define the coordinate-sum functional $\sigma : V \to \F_p$ by $\sigma\big(\sum_{i \in \F_p} v_i e_i\big) := \sum_{i \in \F_p} v_i$, and let $\mathbf{1} := \sum_{i \in \F_p} e_i \in V$. For any $(v, s^a) \in P$, if $a \equiv 0 \pmod p$ then $(v,1)^p = (pv, 1) = (0,1)$. If $a \not\equiv 0 \pmod p$, induction yields $(v, s^a)^m = \big(\sum_{j=0}^{m-1} s^{ja}(v),\, s^{ma}\big)$ for all $m \ge 1$. For $m = p$, since $j \mapsto i - ja$ permutes $\F_p$, every coordinate of $\sum_{j=0}^{p-1} s^{ja}(v)$ equals $\sigma(v)$, so
+\[
+(v, s^a)^p = (\sigma(v)\mathbf{1},\, 1) \qquad\text{and}\qquad (v, s^a)^{p^2} = (p\sigma(v)\mathbf{1},\, 1) = (0,1).
+\]
+In particular, $z := (e_0, s) \in P$ satisfies $z^p = (\mathbf{1}, 1) \neq (0,1)$ and $z^{p^2} = (0,1)$, so $|z| = p^2$. Thus $\expgrp O_p(G_p) = \expgrp(P) = p^2$.
+
+\medskip
+\noindent\textbf{Step 2: Necessity.}
+The properties of being cut and of being rational are inherited by quotients. An abelian group is cut (resp.\ rational) if and only if its exponent divides $4$ or $6$ (resp.\ divides $2$). Applying this to the quotient $G_p/P \cong C_{p-1} \times C_{p-1}$ of exponent $p-1$, we see that $G_p$ can be cut only when $p-1 \in \{1,2,3,4,6\}$, i.e., $p \in \{2,3,5,7\}$, and rational only when $p-1 \mid 2$, i.e., $p \in \{2,3\}$.
+
+\medskip
+\noindent\textbf{Step 3: Sufficiency.}
+Assume now that $p \in \{2,3,5,7\}$. Direct calculation in $G_p = V \rtimes H$ gives the conjugation identities
+\begin{align}
+(w,1)(v,h)(w,1)^{-1} &= (v + (I-h)w,\, h), \label{eq:conjV}\\
+(0,x)(v,h)(0,x)^{-1} &= (x(v),\, xhx^{-1}), \label{eq:conjH}
+\end{align}
+for all $v,w \in V$ and $x,h \in H$. In particular, since $t_2$ is central in $H$, taking $x = t_2^d$ yields
+\begin{equation}\label{eq:scale}
+(0, t_2^d)(v,h)(0, t_2^d)^{-1} = (r^d v,\, h) \qquad (d \in \Z).
+\end{equation}
+
+Let $g = (v,h) \in G_p$, where $h = s^a t_1^b t_2^c \in H$. If $b \not\equiv 0 \pmod{p-1}$, then $r^b \not\equiv 1 \pmod p$; setting $u \equiv a(1 - r^b)^{-1} \pmod p$, we obtain
+\[
+s^{-u}(s^a t_1^b t_2^c)s^u = s^{-u+a}(t_1^b s^u t_1^{-b})t_1^b t_2^c = s^{a - (1-r^b)u} t_1^b t_2^c = t_1^b t_2^c.
+\]
+Thus, replacing $g$ by $(0, s^{-u})g(0, s^{-u})^{-1}$ if necessary, every element $g = (v,h) \in G_p$ falls into one of four mutually exclusive cases. Fix any positive integer $k$ with $\gcd(k, |g|) = 1$; we show that $g^k$ is conjugate in $G_p$ to $g$ or $g^{-1}$ (and always to $g$ when $p \in \{2,3\}$).
+
+\smallskip
+\emph{Case 1: $h = 1$.} If $v = 0$, the claim is trivial. Otherwise $|g| = p$, so $\gcd(k,p) = 1$. Choose $d \in \Z$ with $r^d \equiv k \pmod p$; by \eqref{eq:scale}, $(0, t_2^d)(v,1)(0, t_2^d)^{-1} = (kv,1) = g^k$.
+
+\smallskip
+\emph{Case 2: $h = s^a$ with $a \not\equiv 0 \pmod p$.} Let $V_0 := \ker(\sigma)$, which has dimension $p-1$. Since $s^a$ permutes the standard basis, $\sigma((I-s^a)w) = 0$ for all $w \in V$, so $\im(I-s^a) \subseteq V_0$. On the other hand, $(I-s^a)w = 0$ holds if and only if all coordinates of $w$ are equal (as $a \in \F_p^\times$ generates $(\F_p, +)$), so $\ker(I-s^a) = \F_p \mathbf{1}$ is $1$-dimensional. By rank--nullity, $\im(I-s^a) = V_0$ for every $a \not\equiv 0 \pmod p$.
+
+Since $|g| \in \{p, p^2\}$, we have $\gcd(k,p) = 1$. Write $g^k = (v^{(k)}, s^{ka})$ with $v^{(k)} = \sum_{j=0}^{k-1} s^{ja}(v)$; then $\sigma(v^{(k)}) = k\sigma(v)$. Choose $d \in \Z$ with $r^d \equiv k \pmod p$ and set $x := t_1^d t_2^d \in T$. By \eqref{eq:conjH},
+\[
+(0,x)g(0,x)^{-1} = \big(t_1^d(r^d v),\, t_1^d s^a t_1^{-d}\big) = \big(t_1^d(kv),\, s^{ka}\big).
+\]
+Because $t_1^d$ permutes $\{e_i\}$, it preserves $\sigma$, so $\sigma(v^{(k)} - t_1^d(kv)) = k\sigma(v) - k\sigma(v) = 0$. Since $ka \not\equiv 0 \pmod p$, we have $v^{(k)} - t_1^d(kv) \in V_0 = \im(I - s^{ka})$. Choosing $w \in V$ such that $(I - s^{ka})w = v^{(k)} - t_1^d(kv)$, identity \eqref{eq:conjV} gives
+\[
+(w,1)(0,x)\, g\, (0,x)^{-1}(w,1)^{-1} = \big(t_1^d(kv) + (I - s^{ka})w,\, s^{ka}\big) = g^k.
+\]
+Hence every element of $P = O_p(G_p)$ is rational in $G_p$.
+
+\smallskip
+\emph{Case 3: $h = s^a t_2^c$ with $a \not\equiv 0 \pmod p$ and $c \not\equiv 0 \pmod{p-1}$.} (This case is vacuous for $p=2$.) Here $h = r^c s^a$ with $r^c \neq 1$. If $(I-h)w = 0$, then $w = h^p(w) = r^{cp} s^{ap}(w) = r^c w$ (since $r^p = r$ in $\F_p$ and $s^p = I_V$), forcing $w = 0$. Hence $I-h$ is invertible on $V$. Choosing $w \in V$ with $(I-h)w = -v$, identity \eqref{eq:conjV} conjugates $g$ to $g_0 := (0, s^a t_2^c)$. Let $q := |t_2^c|$; then $q \mid (p-1)$ and $q \ge 2$, and since $s^a$ and $t_2^c$ commute with coprime orders $p$ and $q$, we have $|g_0| = pq$.
+
+Because $p \in \{3,5,7\}$, we have $q \in \{2,3,4,6\}$, so every unit modulo $q$ is congruent to $+1$ or $-1$ (and to $+1$ when $p=3$, where $q=2$). Pick $\varepsilon \in \{1,-1\}$ (with $\varepsilon = 1$ if $p = 3$) such that $\varepsilon k \equiv 1 \pmod q$, so $(t_2^c)^{\varepsilon k} = t_2^c$. Since $\gcd(\varepsilon k, p) = 1$, pick $d \in \Z$ with $r^d \equiv \varepsilon k \pmod p$. By \eqref{eq:conjH},
+\[
+(0, t_1^d) g_0 (0, t_1^d)^{-1} = (0, s^{r^d a} t_2^c) = \big(0, s^{\varepsilon k a} (t_2^c)^{\varepsilon k}\big) = g_0^{\varepsilon k}.
+\]
+If $\varepsilon = 1$, then $g_0^k$ is conjugate to $g_0$; if $\varepsilon = -1$, taking inverses yields $(0, t_1^d) g_0^{-1} (0, t_1^d)^{-1} = g_0^k$, so $g_0^k$ is conjugate to $g_0^{-1}$.
+
+\smallskip
+\emph{Case 4: $h = t_1^b t_2^c \in T \setminus \{1\}$.} (Vacuous for $p=2$.) Let $q := |h| \ge 2$; then $q \mid (p-1)$, so $q$ is invertible in $\F_p$. Define the projection $\pi_h := \frac{1}{q}\sum_{j=0}^{q-1} h^j \in \End_{\F_p}(V)$ and set $v_0 := \pi_h(v)$. Then $h(v_0) = v_0$ and
+\[
+v - v_0 = \frac{1}{q}\sum_{j=1}^{q-1}(I - h^j)v = (I-h)\!\left(\frac{1}{q}\sum_{j=1}^{q-1}\sum_{\ell=0}^{j-1} h^\ell(v)\right) \in \im(I-h).
+\]
+By \eqref{eq:conjV}, $g$ is $V$-conjugate to $g_0 := (v_0, h)$, and $h(v_0) = v_0$ implies $g_0^m = (m v_0, h^m)$ for all $m \in \Z$.
+\begin{itemize}
+\item If $v_0 = 0$, then $|g_0| = q \in \{2,3,4,6\}$, so $k \equiv \varepsilon \pmod q$ for some $\varepsilon \in \{1,-1\}$ ($\varepsilon = 1$ if $p=3$), whence $g_0^k = (0, h^k) = (0, h^\varepsilon) = g_0^\varepsilon$.
+\item If $v_0 \neq 0$, then $g_0^m = (0,1)$ if and only if $p \mid m$ and $q \mid m$, so $|g_0| = pq$. Choose $\varepsilon \in \{1,-1\}$ ($\varepsilon = 1$ if $p=3$) with $\varepsilon k \equiv 1 \pmod q$, and choose $d \in \Z$ with $r^d \equiv \varepsilon k \pmod p$. By \eqref{eq:scale},
+\[
+(0, t_2^d) g_0 (0, t_2^d)^{-1} = (r^d v_0,\, h) = (\varepsilon k v_0,\, h^{\varepsilon k}) = g_0^{\varepsilon k}.
+\]
+As in Case~3, taking inverses when $\varepsilon = -1$ shows that $g_0^k$ is conjugate to $g_0^\varepsilon$.
+\end{itemize}
+This completes all four cases and establishes Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{corollary}\label{cor:invariants}
+For every prime $p \ge 3$, the group $G_p$ is monolithic with unique minimal normal subgroup $Z(P) = \F_p \mathbf{1} \cong C_p$, Fitting subgroup $F(G_p) = O_p(G_p) = P$ (hence Fitting length $2$), and exactly $(p-1)^2 p^{p-1}$ elements of order $p^2$ (all of which are rational in $G_p$). Moreover, the character fields of $G_5$ and $G_7$ are $\Q(G_5) = \Q(\sqrt{-1})$ and $\Q(G_7) = \Q(\sqrt{-3})$, respectively.
+\end{corollary}
+
+\begin{proof}
+If $(v,h) \in C_{G_p}(P)$, then commuting with every $(u,1) \in V$ forces $h = I_V$, and commuting with $(0,s)$ forces $s(v) = v$, i.e., $v \in \F_p \mathbf{1}$; hence $C_{G_p}(P) = Z(P) \cong C_p$. Since $P = O_p(G_p) \le F(G_p)$ and $C_{G_p}(P) \le P$, it follows that $F(G_p) = P$ and every nontrivial normal subgroup of $G_p$ intersects $P$ nontrivially and therefore contains $Z(P)$. Since $P$ is the normal Sylow $p$-subgroup of $G_p$, every element of order $p^2$ lies in $P$; by Step~1 of Theorem~\ref{thm:main}, $(v, s^a) \in P$ has order $p^2$ precisely when $a \neq 0$ and $\sigma(v) \neq 0$, giving $(p-1)^2 p^{p-1}$ elements. Finally, Step~3 shows that $g^k$ is conjugate to $g$ for all $g \in G_5$ whenever $\gcd(k, |G_5|) = 1$ and $k \equiv 1 \pmod 4$, and for all $g \in G_7$ whenever $\gcd(k, |G_7|) = 1$ and $k \equiv 1 \pmod 3$ (which forces $k \equiv 1 \pmod 6$ since $k$ is odd). Hence $\Q(G_5) \subseteq \Q(\sqrt{-1})$ and $\Q(G_7) \subseteq \Q(\sqrt{-3})$; since the quotients $G_5/P \cong C_4^2$ and $G_7/P \cong C_6^2$ realize $\sqrt{-1}$ and $\sqrt{-3}$ respectively, equality holds in both cases.
+\end{proof}
+
+\section{Minimality of the Complement $C_{p-1} \times C_{p-1}$}\label{sec:minimality}
+
+For any subgroup $K \le T = \langle t_1, t_2 \rangle \cong C_{p-1} \times C_{p-1}$, write $G(p,K) := P \rtimes K \le G_p$ and $H_K := \langle s \rangle \rtimes K \le H$. One may ask whether a smaller counterexample exists inside $G_p$ by replacing $T$ with a proper subgroup $K < T$---in particular, whether an odd-order complement $K \cong C_3 \times C_3$ works for $p=7$. The next proposition rules this out completely.
+
+\begin{proposition}\label{prop:minimal}
+For $p \in \{5,7\}$, if $K < T = C_{p-1} \times C_{p-1}$ is a proper subgroup, then $G(p,K)$ is not a cut group.
+\end{proposition}
+
+\begin{proof}
+Identify $(b,c) \in (\Z/(p-1)\Z)^2$ with $t_1^b t_2^c \in T$. Note that if an element $g \in G(p,K)$ fails to have $g^2$ conjugate to $g$ or $g^{-1}$ in a larger subgroup $G(p,M) \ge G(p,K)$, then it also fails in $G(p,K)$.
+
+\smallskip
+\noindent\emph{Case $p = 5$.} Every proper subgroup $K < C_4 \times C_4$ is contained in one of the three index-$2$ maximal subgroups $M_1 = \{2 \mid c\}$, $M_2 = \{2 \mid b\}$, or $M_3 = \{b \equiv c \pmod 2\}$. In each case, the witness lies in $P \le G(5,K)$:
+\begin{itemize}
+\item For $K \le M_1$, take $g = (\mathbf{1}, 1) \in Z(P)$. Its conjugates in $G(5,M_1)$ are $(r^c \mathbf{1}, 1)$ with $2 \mid c$, i.e., $r^c \equiv \pm 1 \pmod 5$, missing $g^{\pm 2}$.
+\item For $K \le M_2$, take $g = (0, s)$. In the quotient $G(5,M_2)/V \cong H_{M_2}$, the conjugates of $\bar{s}$ are $\bar{s}^{r^b}$ with $2 \mid b$, i.e., $r^b \equiv \pm 1 \pmod 5$, missing $\bar{s}^{\pm 2}$.
+\item For $K \le M_3$, take $g = (v,1)$ with $v = e_0 + e_1 \in V$. Any element $(w, s^a t_1^b t_2^c) \in G(5,M_3)$ conjugates $(v,1)$ to $(r^c s^a t_1^b(v), 1)$. Preserving the support $\{0,1\}$ forces $\{a, a+r^b\} = \{0,1\}$, whence $r^b \equiv \pm 1 \pmod 5$, i.e., $2 \mid b$. By definition of $M_3$, this forces $2 \mid c$, so $r^c \equiv \pm 1 \pmod 5$, and $g^{\pm 2}$ are not conjugate to $g$ in $G(5,M_3)$.
+\end{itemize}
+
+\smallskip
+\noindent\emph{Case $p = 7$ (with $r = 3$).} Decompose $T = T_3 \times T_2$, where $T_3 = \langle t_1^2, t_2^2 \rangle \cong C_3^2$ and $T_2 = \langle t_1^3, t_2^3 \rangle \cong C_2^2$, and write $K = K_3 \times K_2$ with $K_3 \le T_3$ and $K_2 \le T_2$.
+
+\emph{Subcase A: $K_3 < T_3$.} Then $K$ is contained in one of the four index-$3$ maximal subgroups $M_1 = \{3 \mid c\}$, $M_2 = \{3 \mid b\}$, $M_3 = \{c \equiv b \pmod 3\}$, or $M_4 = \{c \equiv -b \pmod 3\}$. The exact same three witnesses from $P \le G(7,K)$ apply: $(\mathbf{1},1)$ rules out $M_1$, $(0,s)$ rules out $M_2$, and $(e_0 + e_1, 1)$ rules out both $M_3$ and $M_4$ (since $r^b \equiv \pm 1 \pmod 7$ implies $3 \mid b$, forcing $3 \mid c$ and hence $r^c \equiv \pm 1 \pmod 7$).
+
+\emph{Subcase B: $K_3 = T_3$ and $K_2 < T_2$.} Here $T_3 = \langle t_1^2, t_2^2 \rangle \le K$, so both $t_1^2$ and $t_2^2$ belong to $K$, while $K$ lies in one of the three index-$2$ maximal subgroups $N_1 = \{2 \mid c\}$, $N_2 = \{2 \mid b\}$, or $N_3 = \{b \equiv c \pmod 2\}$. Each is ruled out by a witness of order $21$ in $P \rtimes T_3 \le G(7,K)$:
+\begin{itemize}
+\item For $K \le N_1$, take $g = (e_0, t_1^2)$. Since $t_1^2(e_0) = e_0$, we have $|g| = 21$, $g^2 = (2e_0, t_1^4)$, and $g^{-1} = (-e_0, t_1^4)$. Projecting to the abelian quotient $G(7,N_1)/P \cong N_1$ separates $g$ ($t_1^2$) from $g^2$ ($t_1^4$), so $g^2$ is not conjugate to $g$. If $(w,x) \in G(7,N_1)$ conjugates $g^{-1}$ to $g^2$, then $x \in C_{H_{N_1}}(t_1^4) = N_1$ (as $r^4 \equiv 4 \not\equiv 1 \pmod 7$), so $x = t_1^b t_2^c \in N_1$ satisfies $2e_0 + r^c e_0 \in \im(I - t_1^4)$. Since every vector in $\im(I - t_1^4)$ has $e_0$-coordinate $0$, we obtain $r^c \equiv -2 \equiv 5 \pmod 7$, forcing $c \equiv 5 \pmod 6$ (odd), contradicting $2 \mid c$.
+\item For $K \le N_2$, take $g = (0, s t_2^2)$, whose image $\bar{g} = s t_2^2$ in $G(7,N_2)/V \cong H_{N_2}$ has order $21$. Again $\bar{g}^2 = s^2 t_2^4$ cannot be conjugate to $\bar{g}$ modulo $\langle s \rangle$, while conjugating $\bar{g}^{-1} = s^{-1} t_2^4$ to $\bar{g}^2$ in $H_{N_2}$ yields $-r^b \equiv 2 \pmod 7$, forcing $b \equiv 5 \pmod 6$ (odd), contradicting $2 \mid b$.
+\item For $K \le N_3$, let $Q = \{1,2,4\} \subset \F_7^\times$ and $v = e_1 + e_2 + e_4 \in V$. Since $t_1^2(e_i) = e_{2i}$ preserves $Q$, we have $t_1^2(v) = v$, so $g = (v, t_1^2)$ has order $21$ with $g^2 = (2v, t_1^4)$ and $g^{-1} = (-v, t_1^4)$. As in $N_1$, $g^2 \not\sim g$ in $G(7,N_3)$, and conjugating $g^{-1}$ to $g^2$ requires $x = t_1^b t_2^c \in N_3$ with $2v + r^c t_1^b(v) \in \im(I - t_1^4)$. Define the linear functional $\lambda_Q(u) := u_1 + u_2 + u_4$. Because $t_1^4(e_i) = e_{4i}$ preserves $Q$, we have $\lambda_Q(\im(I-t_1^4)) = 0$, giving $2\lambda_Q(v) + r^c \lambda_Q(t_1^b(v)) = 0$ in $\F_7$. If $b$ is odd, then $t_1^b(v) = e_3 + e_5 + e_6$, so $\lambda_Q(t_1^b(v)) = 0$ and $2 \cdot 3 \equiv 0 \pmod 7$, impossible. If $b$ is even, then $t_1^b(v) = v$, so $3(2 + r^c) \equiv 0 \pmod 7$, forcing $r^c \equiv 5 \pmod 7$ and $c$ odd, contradicting $b \equiv c \pmod 2$. \qedhere
+\end{itemize}
+\end{proof}
+
+Notice that Subcase~B of Proposition~\ref{prop:minimal} matches the classification of odd-order cut groups \cite{CD10,Bachle2018,Gri20}: an odd-order cut group cannot contain elements of order $21$ and always satisfies $\expgrp O_7(G) \mid 7$. Thus any counterexample to Problem~20.4(c) for $p=7$ necessarily has even order.
+
+\section{Borel Group Embedding and an Obstruction for $B_n(\F_p)$}\label{sec:borel}
+
+Let $B_n(\F_p)$ denote the group of invertible $n \times n$ upper triangular matrices over $\F_p$, and $U_n(\F_p) = O_p(B_n(\F_p))$ its unitriangular Sylow $p$-subgroup. In the Jordan flag basis $\{(s-1)^{p-1}e_0, \dots, (s-1)e_0, e_0\}$ of $V$, the relation $t_1(s-1)t_1^{-1} = s^r - 1 = (s-1)(1 + s + \dots + s^{r-1})$ shows that $H$ preserves each subspace $\ker(s-1)^m$, so $G_p = V \rtimes H$ embeds faithfully into $B_{p+1}(\F_p)$ via affine $(p+1) \times (p+1)$ upper triangular matrices.
+
+Since $\expgrp U_n(\F_p) = p^2$ for $p+1 \le n \le p^2$, it is natural to ask whether the ambient Borel group $B_{p+1}(\F_p)$ itself provides a counterexample to Problem~20.4(c)---in particular, whether $B_8(\F_7)$ (the smallest Borel group with $\expgrp U_n(\F_7) = 49$) resolves $p=7$. The following elementary obstruction shows that the full Borel group route fails for all $p \ge 5$ as soon as $n \ge 7$, explaining why passing to the smaller subgroup $G_7 \le B_8(\F_7)$ is essential.
+
+\begin{proposition}\label{prop:borel}
+For every prime $p \ge 5$ and every integer $n \ge 7$, the upper triangular Borel group $B_n(\F_p)$ is not a cut group.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the case $n = 7$: for $n > 7$, embedding a $7 \times 7$ unipotent matrix $u$ into the upper-left $7 \times 7$ block as $\operatorname{diag}(u, I_{n-7})$ reduces any upper triangular conjugacy relation $T \operatorname{diag}(u, I_{n-7}) = \operatorname{diag}(u^k, I_{n-7}) T$ in $B_n(\F_p)$ to its upper-left $7 \times 7$ block in $B_7(\F_p)$.
+
+Consider the strictly upper triangular $7 \times 7$ matrix over $\F_p$ with $7$ nonzero entries:
+\[
+A_7 := E_{12} + E_{24} + E_{34} + E_{36} + E_{45} + E_{57} + E_{67},
+\]
+and set $u := I_7 + A_7 \in U_7(\F_p)$. Direct multiplication gives
+\begin{align*}
+A_7^2 &= E_{14} + E_{25} + E_{35} + E_{37} + E_{47},\\
+A_7^3 &= E_{15} + E_{27} + E_{37}, \qquad A_7^4 = E_{17}, \qquad A_7^5 = 0.
+\end{align*}
+Since $p \ge 5$, we have $u^p = I_7 + A_7^p = I_7$, so $u$ has exact order $p$.
+
+Suppose $T = (t_{ij}) \in B_7(\F_p)$ satisfies $T u = u^k T$ for some $k \in \{1, \dots, p-1\}$, and write $d_i := t_{ii} \in \F_p^\times$. Let $B := u^k - I_7 = \sum_{m=1}^4 \binom{k}{m} A_7^m$, so that $T A_7 - B T = 0$. Reading eight specific entries of $T A_7 - B T = 0$ yields:
+\begin{enumerate}
+\item Entry $(1,3)$: $-k t_{23} = 0$, hence $t_{23} = 0$.
+\item Entry $(4,6)$: $-k t_{56} = 0$, hence $t_{56} = 0$.
+\item Entry $(2,6)$: $t_{23} - k t_{46} - \binom{k}{2} t_{56} = 0$; substituting $t_{23} = t_{56} = 0$ gives $t_{46} = 0$.
+\item Entry $(3,6)$: $d_3 - k t_{46} - \binom{k}{2} t_{56} - k d_6 = 0$, hence $d_3 = k d_6$.
+\item Entry $(6,7)$: $d_6 - k d_7 = 0$, hence $d_6 = k d_7$.
+\item Entry $(5,7)$: $d_5 + t_{56} - k d_7 = 0$, hence $d_5 = k d_7$.
+\item Entry $(4,5)$: $d_4 - k d_5 = 0$, hence $d_4 = k d_5$.
+\item Entry $(3,4)$: $d_3 - k d_4 = 0$, hence $d_3 = k d_4$.
+\end{enumerate}
+Combining (4)--(5) yields $d_3 = k^2 d_7$, while combining (6)--(8) yields $d_3 = k^3 d_7$. Thus $k^2(k-1)d_7 = 0$ in $\F_p$. Since $k, d_7 \in \F_p^\times$, this forces $k \equiv 1 \pmod p$. For every $p \ge 5$, we have $2 \not\equiv \pm 1 \pmod p$, so neither $u^2$ nor $u^{-2}$ is conjugate to $u$ in $B_7(\F_p)$.
+\end{proof}
+
+\begin{remark}[Higher exponents and iterated affine wreath products]
+Theorem~\ref{thm:main} shows that $\expgrp O_p(G)$ can reach $p^2$ for $p \in \{5,7\}$ in solvable cut groups. A natural follow-up question is whether $\expgrp O_p(G)$ is bounded or unbounded among solvable cut groups for $p \in \{5,7\}$. One might test the three-layer iterated affine wreath product $G_5^{(3)} := ((C_5 \wr C_5) \wr C_5) \rtimes C_4^3$, whose elements act on $\F_5^3$ by
+\[
+y(x_1, x_2, x_3) = \big(r^{c_1} x_1 + a,\, r^{c_2} x_2 + f_2(x_1),\, r^{c_3} x_3 + f_3(x_1, x_2)\big).
+\]
+However, $G_5^{(3)}$ is \emph{not} a cut group: consider the element $g \in O_5(G_5^{(3)})$ of order $5$ given by
+\[
+g(x_1, x_2, x_3) = \big(x_1,\, x_2 + \delta_{x_1, 0},\, x_3 + \delta_{x_1, 1}(\delta_{x_2, 0} + \delta_{x_2, 1})\big).
+\]
+If $y g y^{-1} = g^k$ with $k \in \{2,3\}$, matching the shift in the second coordinate forces $a = 0$ and $r^{c_2} \equiv k \pmod 5$; matching the active fiber $x_1 = 1$ in the third coordinate forces $r^{c_1} \equiv 1 \pmod 5$; and matching the support of the $x_3$-shift on the fiber $x_1 = 1$ requires $\{f_2(1), k + f_2(1)\} = \{0,1\}$ in $\F_5$, which is impossible since the cyclic gap $\pm k = \pm 2$ does not equal $\pm 1$ in $\F_5$. Thus achieving $\expgrp O_p(G) \ge p^3$ (if possible at all) requires a genuinely different construction.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{Bachle2018}
+A.~B\"achle, \emph{Integral group rings of solvable groups with trivial central units}, Forum Math.\ \textbf{30} (2018), no.~4, 845--855.
+
+\bibitem{Bachle2019}
+A.~B\"achle, \emph{3 questions on cut groups}, Adv.\ Group Theory Appl.\ \textbf{8} (2019), 157--160 (arXiv:2001.02637).
+
+\bibitem{BMP17}
+G.~K.~Bakshi, S.~Maheshwary, and I.~B.~S.~Passi, \emph{Integral group rings with all central units trivial}, J.\ Pure Appl.\ Algebra \textbf{221} (2017), no.~8, 1955--1965.
+
+\bibitem{CD10}
+D.~Chillag and S.~Dolfi, \emph{Semi-rational solvable groups}, J.\ Group Theory \textbf{13} (2010), no.~4, 535--548.
+
+\bibitem{Gow1976}
+R.~Gow, \emph{Groups whose characters are rational-valued}, J.\ Algebra \textbf{40} (1976), no.~1, 280--299.
+
+\bibitem{Gri20}
+N.~Grittini, \emph{A note on cut groups of odd order}, arXiv:1911.13196, 2020.
+
+\bibitem{Heg05}
+P.~Heged\H{u}s, \emph{Structure of solvable rational groups}, Proc.\ London Math.\ Soc.\ (3) \textbf{90} (2005), no.~2, 439--471.
+
+\bibitem{Kourovka}
+E.~I.~Khukhro and V.~D.~Mazurov (eds.), \emph{Unsolved Problems in Group Theory: The Kourovka Notebook}, 21st ed., arXiv:1401.0300, 2026.
+
+\end{thebibliography}
+
+\end{document}

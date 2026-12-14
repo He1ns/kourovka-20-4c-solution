@@ -1,0 +1,76 @@
+=== PART 1: Theorem 1 & Corollary 2 for G_5 <= S_25 (p = 5) ===
+  [PASS] Size(G5) = 250000
+  [PASS] IsSolvableGroup(G5) = true
+  [PASS] DerivedLength(G5) = 3
+  [PASS] Size(O5) = 15625
+  [PASS] Exponent(O5) = 25
+  [PASS] NilpotencyClassOfGroup(O5) = 5
+  [PASS] O5 = FittingSubgroup(G5) = true
+  [PASS] Centralizer(G5, O5) = Center(O5) = true
+  [PASS] Size(Center(O5)) = 5
+  [PASS] G5 isCut (all 115 conjugacy classes) = true
+  [PASS] G5 totalClasses = 115
+  [PASS] G5 rationalClasses = 83
+  [PASS] G5 strictlyCutClasses = 32
+  [PASS] G5 non-cut irreducible characters (CharacterTable) = 0
+
+=== PART 2: Theorem 1 & Corollary 2 for G_7 <= S_49 (p = 7) ===
+  [PASS] Size(G7) = 207532836
+  [PASS] IsSolvableGroup(G7) = true
+  [PASS] DerivedLength(G7) = 3
+  [PASS] Size(O7) = 5764801
+  [PASS] Exponent(O7) = 49
+  [PASS] NilpotencyClassOfGroup(O7) = 7
+  [PASS] O7 = FittingSubgroup(G7) = true
+  [PASS] Centralizer(G7, O7) = Center(O7) = true
+  [PASS] Size(Center(O7)) = 7
+  [PASS] G7 isCut (all 3689 conjugacy classes) = true
+  [PASS] G7 totalClasses = 3689
+  [PASS] G7 rationalClasses = 3541
+  [PASS] G7 strictlyCutClasses = 148
+
+=== PART 3: Proposition 3 (Minimality of C_{p-1} x C_{p-1}) ===
+  [PASS] p=5 M1 (2|c) witness order = 5
+  [PASS] p=5 M1 (2|c) g^2 conj to g^{+-1} = false
+  [PASS] p=5 M2 (2|b) witness order = 5
+  [PASS] p=5 M2 (2|b) g^2 conj to g^{+-1} = false
+  [PASS] p=5 M3 (b=c mod 2) witness order = 5
+  [PASS] p=5 M3 (b=c mod 2) g^2 conj to g^{+-1} = false
+  [PASS] p=7 M1 (3|c) witness order = 7
+  [PASS] p=7 M1 (3|c) g^2 conj to g^{+-1} = false
+  [PASS] p=7 M2 (3|b) witness order = 7
+  [PASS] p=7 M2 (3|b) g^2 conj to g^{+-1} = false
+  [PASS] p=7 M3 (c=b mod 3) witness order = 7
+  [PASS] p=7 M3 (c=b mod 3) g^2 conj to g^{+-1} = false
+  [PASS] p=7 M4 (c=-b mod 3) witness order = 7
+  [PASS] p=7 M4 (c=-b mod 3) g^2 conj to g^{+-1} = false
+  [PASS] p=7 N1 (2|c) witness order = 21
+  [PASS] p=7 N1 (2|c) g^2 conj to g^{+-1} = false
+  [PASS] p=7 N2 (2|b) witness order = 21
+  [PASS] p=7 N2 (2|b) g^2 conj to g^{+-1} = false
+  [PASS] p=7 N3 (b=c mod 2) witness order = 21
+  [PASS] p=7 N3 (b=c mod 2) g^2 conj to g^{+-1} = false
+
+=== PART 4: Proposition 4 (A_7 Obstruction in B_7(F_p)) ===
+  [PASS] Order(I7+A7) over GF(5) = 5
+  [PASS] B_7(GF(5)) k=2 diag-nonzero-exists = false
+  [PASS] B_7(GF(5)) k=3 diag-nonzero-exists = false
+  [PASS] B_7(GF(5)) k=4 diag-nonzero-exists = false
+  [PASS] Order(I7+A7) over GF(7) = 7
+  [PASS] B_7(GF(7)) k=2 diag-nonzero-exists = false
+  [PASS] B_7(GF(7)) k=3 diag-nonzero-exists = false
+  [PASS] B_7(GF(7)) k=4 diag-nonzero-exists = false
+  [PASS] B_7(GF(7)) k=5 diag-nonzero-exists = false
+  [PASS] B_7(GF(7)) k=6 diag-nonzero-exists = false
+  [PASS] Order(I7+A7) over GF(11) = 11
+  [PASS] B_7(GF(11)) k=2 diag-nonzero-exists = false
+  [PASS] B_7(GF(11)) k=3 diag-nonzero-exists = false
+  [PASS] B_7(GF(11)) k=4 diag-nonzero-exists = false
+  [PASS] B_7(GF(11)) k=5 diag-nonzero-exists = false
+  [PASS] B_7(GF(11)) k=6 diag-nonzero-exists = false
+  [PASS] B_7(GF(11)) k=7 diag-nonzero-exists = false
+  [PASS] B_7(GF(11)) k=8 diag-nonzero-exists = false
+  [PASS] B_7(GF(11)) k=9 diag-nonzero-exists = false
+  [PASS] B_7(GF(11)) k=10 diag-nonzero-exists = false
+
+ALL GAP VERIFICATION ASSERTIONS PASSED!
