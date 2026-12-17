@@ -1,5 +1,12 @@
 # A Unified Computer-Free Counterexample to Kourovka Notebook Problem 20.4(c) for Both \(p=5\) and \(p=7\)
 
+> **Problem:** Kourovka Notebook Problem 20.4(c)  
+> **Title:** A Unified Computer-Free Counterexample to Kourovka Notebook Problem 20.4(c) for Both p=5 and p=7  
+> **Author:** Gaoli Liu (heins001@qq.com)  
+> **Project page:** <https://he1ns.github.io/kourovka-20-4c-solution/>  
+> **PDF:** <https://github.com/He1ns/kourovka-20-4c-solution/raw/main/paper/kourovka_20_4c_solution.pdf>  
+> **Summary:** A unified, computer-free negative solution to Kourovka Notebook Problem 20.4(c) for both p=5 and p=7: finite solvable cut groups G_5 and G_7 with exp(O_p(G_p)) = p^2 > p, with GAP 4, Python, and Lean 4 verification.
+
 **Author:** Gaoli Liu · **Email:** heins001@qq.com  
 **Repository:** <https://github.com/He1ns/kourovka-20-4c-solution>  
 **License:** MIT

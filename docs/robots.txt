@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://he1ns.github.io/kourovka-20-4c-solution/sitemap.xml

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this paper or its verification artifacts, please cite it as below."
+type: software
+title: "A Unified Computer-Free Counterexample to Kourovka Notebook Problem 20.4(c) for Both p=5 and p=7"
+authors:
+  - family-names: "Liu"
+    given-names: "Gaoli"
+    email: "heins001@qq.com"
+version: "1.0.0"
+date-released: "2026-12-18"
+url: "https://github.com/He1ns/kourovka-20-4c-solution"
+repository-code: "https://github.com/He1ns/kourovka-20-4c-solution"
+license: "MIT"
+keywords:
+  - "Kourovka Notebook"
+  - "Problem 20.4(c)"
+  - "cut groups"
+  - "inverse semi-rational groups"
+  - "rational groups"
+  - "finite solvable groups"
+  - "wreath products"
+  - "Borel subgroups"
+  - "character theory"
+  - "GAP 4"
+  - "Python"
+  - "Lean 4"

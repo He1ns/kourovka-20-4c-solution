@@ -3,8 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kourovka 20.4(c) — Computer-Free Counterexample and Formal Verification</title>
-  <meta name="description" content="A computer-free negative solution to Kourovka Notebook Problem 20.4(c) for p=5 and p=7, with GAP, Python, and Lean 4 verification.">
+  <title>A Unified Computer-Free Counterexample to Kourovka Notebook Problem 20.4(c) for Both p=5 and p=7 | Gaoli Liu</title>
+  <meta name="description" content="A unified computer-free negative solution to Kourovka Notebook Problem 20.4(c) for p = 5 and p = 7: finite solvable cut groups G_p with exp(O_p(G_p)) = p^2, verified by GAP 4, Python, and Lean 4.">
+  <meta name="keywords" content="Kourovka Notebook, Problem 20.4(c), cut groups, inverse semi-rational groups, rational groups, finite solvable groups, affine wreath product, Borel subgroups, Sylow subgroups, character theory, representation theory, GAP 4, Python, Lean 4, Mathlib, formal verification, open problem solution, Gaoli Liu">
+  <meta name="author" content="Gaoli Liu">
+  <link rel="canonical" href="https://he1ns.github.io/kourovka-20-4c-solution/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A Unified Computer-Free Counterexample to Kourovka Notebook Problem 20.4(c) for Both p=5 and p=7">
+  <meta property="og:description" content="A unified computer-free negative solution to Kourovka Notebook Problem 20.4(c) for p = 5 and p = 7: finite solvable cut groups G_p with exp(O_p(G_p)) = p^2, verified by GAP 4, Python, and Lean 4.">
+  <meta property="og:url" content="https://he1ns.github.io/kourovka-20-4c-solution/">
+  <meta property="og:pdf" content="https://he1ns.github.io/kourovka-20-4c-solution/kourovka_20_4c_solution.pdf">
+  <!-- Google Scholar metadata -->
+  <meta name="citation_title" content="A Unified Computer-Free Counterexample to Kourovka Notebook Problem 20.4(c) for Both p=5 and p=7">
+  <meta name="citation_author" content="Liu, Gaoli">
+  <meta name="citation_publication_date" content="2026/12/18">
+  <meta name="citation_online_date" content="2026/12/18">
+  <meta name="citation_abstract_html_url" content="https://he1ns.github.io/kourovka-20-4c-solution/">
+  <meta name="citation_pdf_url" content="https://he1ns.github.io/kourovka-20-4c-solution/kourovka_20_4c_solution.pdf">
+  <meta name="citation_language" content="en">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "A Unified Computer-Free Counterexample to Kourovka Notebook Problem 20.4(c) for Both p=5 and p=7",
+    "name": "A Unified Computer-Free Counterexample to Kourovka Notebook Problem 20.4(c) for Both p=5 and p=7",
+    "author": {
+      "@type": "Person",
+      "name": "Gaoli Liu",
+      "email": "heins001@qq.com",
+      "familyName": "Liu",
+      "givenName": "Gaoli"
+    },
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "inLanguage": "en",
+    "keywords": "Kourovka Notebook, Problem 20.4(c), cut groups, inverse semi-rational groups, rational groups, finite solvable groups, affine wreath product, Borel subgroups, Sylow subgroups, character theory, representation theory, GAP 4, Python, Lean 4, Mathlib, formal verification, open problem solution, Gaoli Liu",
+    "abstract": "We answer Problem 20.4(c) of the Kourovka Notebook (posed by A. Bächle) in the negative for both p=5 and p=7. Specifically, for every prime p, let G_p = (C_p ≀ C_p) ⋊ (C_{p-1} × C_{p-1}) be the affine wreath product of order p^{p+1}(p-1)^2. We give an elementary, completely computer-free proof that G_p is a finite solvable cut (inverse semi-rational) group if and only if p ∈ {2,3,5,7}, while its largest normal p-subgroup O_p(G_p) ≅ C_p ≀ C_p has exponent p^2. In particular, G_5 (of order 250,000) and G_7 (of order 207,532,836) refute Problem 20.4(c) for p=5 and p=7, respectively. We further show that the complement C_{p-1} × C_{p-1} is minimal for the cut property, and that the full upper triangular Borel group B_n(F_p) fails to be cut for all p ≥ 5 and n ≥ 7, explaining why full Borel groups cannot yield a counterexample for p=7.",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://he1ns.github.io/kourovka-20-4c-solution/",
+    "codeRepository": "https://github.com/He1ns/kourovka-20-4c-solution",
+    "sameAs": [
+      "https://github.com/He1ns/kourovka-20-4c-solution",
+      "https://he1ns.github.io/kourovka-20-4c-solution/kourovka_20_4c_solution.pdf"
+    ],
+    "isBasedOn": "Kourovka Notebook Problem 20.4(c)",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://he1ns.github.io/kourovka-20-4c-solution/kourovka_20_4c_solution.pdf",
+      "encodingFormat": "application/pdf"
+    }
+  }
+  </script>
   <style>
     :root {
       --bg: #f7f8fb;
@@ -204,6 +253,9 @@
         <span class="badge"><span class="dot"></span>Lean 4 · 7 theorems · 0 sorry</span>
         <span class="badge leaf"><span class="dot"></span>MIT License</span>
       </div>
+      <div style="margin-top:22px;">
+        <a href="kourovka_20_4c_solution.pdf" download style="display:inline-block;padding:10px 18px;border-radius:7px;background:#fff;color:#0f2a4d;font-weight:700;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">Download PDF</a>
+      </div>
     </div>
   </header>
 
@@ -213,8 +265,7 @@
         <div class="card">
           <div class="kicker">Abstract</div>
           <h2>A negative answer for both exceptional primes</h2>
-          <p class="lead">Let <span class="math">G<sub>p</sub> = (C<sub>p</sub> ≀ C<sub>p</sub>) ⋊ (C<sub>p−1</sub> × C<sub>p−1</sub>)</span> be the affine wreath product of order <span class="math">p<sup>p+1</sup>(p−1)<sup>2</sup></span>. We prove elementarily that <span class="math">G<sub>p</sub></span> is a finite solvable cut group exactly when <span class="math">p ∈ {2, 3, 5, 7}</span>, and rational exactly when <span class="math">p ∈ {2, 3}</span>; its largest normal <span class="math">p</span>-subgroup <span class="math">O<sub>p</sub>(G<sub>p</sub>) ≅ C<sub>p</sub> ≀ C<sub>p</sub></span> has exponent <span class="math">p<sup>2</sup></span>. Thus <span class="math">G<sub>5</sub></span> and <span class="math">G<sub>7</sub></span> answer Problem 20.4(c) negatively for <span class="math">p = 5</span> and <span class="math">p = 7</span>, respectively.</p>
-          <p class="muted">The paper also proves minimality of the complement <span class="math">C<sub>p−1</sub> × C<sub>p−1</sub></span> and shows that the full upper triangular Borel group <span class="math">B<sub>n</sub>(𝔽<sub>p</sub>)</span> is never cut for <span class="math">p ≥ 5</span>, <span class="math">n ≥ 7</span>.</p>
+          <p class="lead">We answer Problem 20.4(c) of the <em>Kourovka Notebook</em> (posed by A. Bächle) in the negative for both <span class="math">p = 5</span> and <span class="math">p = 7</span>. Specifically, for every prime <span class="math">p</span>, let <span class="math">G<sub>p</sub> = (C<sub>p</sub> ≀ C<sub>p</sub>) ⋊ (C<sub>p−1</sub> × C<sub>p−1</sub>)</span> be the affine wreath product of order <span class="math">p<sup>p+1</sup>(p−1)<sup>2</sup></span>. We give an elementary, completely computer-free proof that <span class="math">G<sub>p</sub></span> is a finite solvable cut (inverse semi-rational) group if and only if <span class="math">p ∈ {2, 3, 5, 7}</span>, while its largest normal <span class="math">p</span>-subgroup <span class="math">O<sub>p</sub>(G<sub>p</sub>) ≅ C<sub>p</sub> ≀ C<sub>p</sub></span> has exponent <span class="math">p<sup>2</sup></span>. In particular, <span class="math">G<sub>5</sub></span> (of order 250,000) and <span class="math">G<sub>7</sub></span> (of order 207,532,836) refute Problem 20.4(c) for <span class="math">p = 5</span> and <span class="math">p = 7</span>, respectively. We further show that the complement <span class="math">C<sub>p−1</sub> × C<sub>p−1</sub></span> is minimal for the cut property, and that the full upper triangular Borel group <span class="math">B<sub>n</sub>(𝔽<sub>p</sub>)</span> fails to be cut for all <span class="math">p ≥ 5</span> and <span class="math">n ≥ 7</span>, explaining why full Borel groups cannot yield a counterexample for <span class="math">p = 7</span>.</p>
         </div>
 
         <div class="card">
@@ -279,7 +330,7 @@
           <div class="kicker">Project files</div>
           <h2>Paper, code, and formalization</h2>
           <div class="links">
-            <a class="link-row" href="https://github.com/He1ns/kourovka-20-4c-solution/blob/main/paper/kourovka_20_4c_solution.pdf">
+            <a class="link-row" href="kourovka_20_4c_solution.pdf">
               <span><span class="title">Paper (PDF)</span><br><span class="meta">8 pages · final version</span></span>
               <span class="arrow">↗</span>
             </a>
